@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+
+{% block main %}
+{% endblock main %}
+
+
+{% block detail %}
+<div>
+    <ul>
+        <li>
+            <img src="{{movie.poster.url}}" style="width: 300px;"><br>
+            {{movie.name}}<br>
+            {{movie.poster}}<br>
+            {{movie.year}}<br>
+            {{movie.video}}<br>
+            {{movie.description}}<br>
+            {{movie.actors}}<br>
+            {{movie.countries}}<br>
+            {{movie.ganres}}<br>
+        </li>
+    </ul>
+</div>
+{% endblock detail %}

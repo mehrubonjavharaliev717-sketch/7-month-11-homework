@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        {% block main %}
+    <div  style="display: flex; justify-content: right; gap: 30px; text-decoration: none;">
+            <a href="{% url 'register_user' %}"><h2 style="color: black;">
+            Register</h2></a>
+        <a href="{% url 'login_user' %}"><h2 style="color: black;">
+            Login</h2></a>
+        <a href="{% url 'logout_user' %}"><h2 style="color: black;">
+            Logout</h2></a>
+    </div>
+    <div style="display: flex; justify-content: left; gap: 40px;">
+        {% for ganre in ganres %}
+        <a href="{% url 'home' %}" style="text-decoration: none;"> <h2 style="color: black;">
+            {{ganre.name}}</h2> </a><br><br>
+        {% endfor %}
+    </div>
+        {% endblock main %}
+
+    {% block detail %}
+    <div>
+        {% for movie in movies %}
+        <a href="{% url 'detail' movie.id %}">
+        <div>
+            
+            <ul>
+                <li style="color: blue;">
+                    {% if movie.poster %}
+                    <img src="{{movie.poster.url}}" style="width: 300px;"> <br>
+                    {% endif %}
+                    {{movie.name}} <br>
+                    {{movie.description}} <br>
+                </li>
+            </ul>
+        </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% endblock detail %}
+
+
+    </div>
+
+    
+
+</body>
+</html>
